@@ -16,8 +16,9 @@ const PAGE_STYLE = `
   a { color: #0a66c2; }
 `;
 
-const EFFECTIVE_DATE = 'August 5, 2026';
+const EFFECTIVE_DATE = 'December 26, 2026';
 const CONTACT_EMAIL = 'nikhilaodishapandarasamaja@gmail.com';
+const APP_PACKAGE = 'in.nikhilaodishapandarasamaja.app';
 
 const privacyPolicyHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -31,46 +32,62 @@ const privacyPolicyHtml = `<!DOCTYPE html>
 <h1>Privacy Policy</h1>
 <p class="updated">Effective date: ${EFFECTIVE_DATE}</p>
 
-<p>This Privacy Policy explains how Nikhila Odisha Pandara Samaja ("Pandara Samaja", "we", "us") collects, uses, and protects information through the Pandara Samaja mobile app ("the App"). The App is a private membership app for verified members of the Pandara Samaja community.</p>
+<p>This Privacy Policy explains how Nikhila Odisha Pandara Samaja ("Pandara Samaja", "we", "us") accesses, collects, uses, shares, and protects information through the <strong>Pandara Samaja</strong> mobile app (package ID: <code>${APP_PACKAGE}</code>, "the App"). The App is a private membership app for verified members of the Pandara Samaja community.</p>
+
+<p>This Privacy Policy is publicly accessible without requiring a login or account.</p>
 
 <h2>Information We Collect</h2>
 <ul>
-  <li><strong>Membership &amp; registration data:</strong> membership number, head-of-household name, mobile number, gender, and address (village, panchayat, taluka, district), plus details of family members registered under the same membership (name, relation, gender, mobile number, photo).</li>
-  <li><strong>Content you provide:</strong> profile photo, posts (text, photos, videos, audio), stories, comments, likes, poll votes, and — only if you choose to use the Matrimony feature — a matrimony profile.</li>
-  <li><strong>Live streaming:</strong> if you start or watch a live stream, your video/audio (or the video/audio you view) is transmitted in real time to other viewers, and live comments are visible to viewers in real time. Live streams are not recorded or stored by the App.</li>
+  <li><strong>Membership &amp; registration data:</strong> membership number, head-of-household name, mobile number, gender, address (village, panchayat, taluka, district), and optional demographic details (such as occupation, blood group, age, and marital status), plus details of family members registered under the same membership (name, relation, gender, mobile number, photo).</li>
+  <li><strong>Content you provide:</strong> profile photo, posts (text, photos, videos, audio), stories, comments, likes, poll votes, job board submissions and edit suggestions (including any contact phone number included in a job posting), song competition registrations and performance videos, and — only if you choose to use the Matrimony feature — a matrimony profile and photos.</li>
+  <li><strong>Direct messages (Chat):</strong> messages you send and receive with other verified members, read status, and any message reports you submit for moderation.</li>
+  <li><strong>AI Helper (optional):</strong> if you choose to use the in-app Member Helper Bot, your typed question and up to 4 recent chat turns are processed to generate an answer. Phone numbers and email addresses are automatically stripped before sending to the AI provider. Do not enter passwords, OTPs, or sensitive personal data into the AI Helper. Any AI response you flag is stored for admin safety review.</li>
+  <li><strong>Live streaming:</strong> if you start or watch a live stream, your video/audio (or the video/audio you view) is transmitted in real time to other viewers, and live comments are visible to viewers in real time. Live streams and live comments are not recorded or stored by the App.</li>
+  <li><strong>Device permissions:</strong>
+    <ul>
+      <li><strong>Camera &amp; Microphone:</strong> accessed only when you choose to take photos, record videos/audio for posts, stories, or song competition entries, or start a live stream.</li>
+      <li><strong>Photos &amp; Media:</strong> accessed only when you choose to upload a profile photo, post/story media, matrimony photo, job notice, or competition video.</li>
+    </ul>
+  </li>
   <li><strong>Verification data:</strong> your mobile number is verified via Firebase Phone Authentication (OTP).</li>
-  <li><strong>Device &amp; usage data:</strong> basic activity logs (e.g. login events and timestamps) for account security and support, and a push notification token if you enable notifications.</li>
+  <li><strong>Device &amp; usage data:</strong> basic activity logs (such as login events, action timestamps, and daily request counts) for account security, analytics, and support, and a push notification token if you enable notifications.</li>
 </ul>
 
 <h2>How We Use Information</h2>
 <ul>
-  <li>To operate the member directory and community features (feed, stories, events, live streaming, matrimony)</li>
-  <li>To verify your identity via OTP at login</li>
-  <li>To enable communication between members (posts, comments, live comments)</li>
-  <li>To send notifications you have opted into</li>
-  <li>To review content that other members report, for community safety</li>
-  <li>To respond to support requests</li>
+  <li>To operate the member directory and community features (feed, stories, events, chat, jobs, courses, song competitions, live streaming, and matrimony)</li>
+  <li>To verify your identity via OTP at login (including admin OTP verification)</li>
+  <li>To enable communication between members (posts, comments, direct messages, live comments)</li>
+  <li>To send push notifications you have opted into (such as messages, community posts, announcements, matrimony updates, and job deadline reminders)</li>
+  <li>To review content and messages that other members report, for community safety and fraud prevention</li>
+  <li>To respond to support and data requests</li>
 </ul>
 
-<h2>Sharing of Information</h2>
-<p>We do not sell your personal data. We share information only with service providers that help us run the App:</p>
+<h2>Sharing of Information &amp; Visibility</h2>
+<p>We do not sell your personal data. We share information only with service providers that help us operate the App:</p>
 <ul>
-  <li><strong>Firebase / Google</strong> — phone number verification, media storage, and push notifications</li>
-  <li><strong>Render.com</strong> — application hosting and database</li>
-  <li><strong>LiveKit Cloud</strong> — live video streaming infrastructure</li>
+  <li><strong>Firebase / Google</strong> — phone number OTP verification, media storage, and push notification delivery (FCM)</li>
+  <li><strong>Expo (Expo Push Notification Service)</strong> — routing and delivering push notifications to your device</li>
+  <li><strong>Render.com</strong> — application hosting and PostgreSQL database</li>
+  <li><strong>LiveKit Cloud</strong> — real-time live video streaming infrastructure</li>
+  <li><strong>Google Gemini API</strong> — processing optional AI Helper Bot questions (with phone numbers and emails stripped before sending; note that under Google's free-tier API terms, prompts sent to the AI Helper may be used by Google to improve its services)</li>
 </ul>
-<p>Content you post (photos, posts, stories, your matrimony profile if enabled) is visible to other verified members of the App according to that feature's visibility rules.</p>
+<p>Content you post (photos, posts, stories, song competition entries, approved job postings, and your matrimony profile if enabled) is visible to other verified members of the App according to that feature's visibility rules. To help protect member privacy, female members' mobile numbers are masked from other members in the directory.</p>
 
 <h2>Data Retention</h2>
-<p>We retain your information for as long as your membership record is active in the community, or until you request deletion.</p>
+<p>We retain your information for as long as your membership record is active in the community, or until you request deletion, except where retention is required by applicable law or for legitimate security/audit obligations.</p>
+
+<h2 id="data-deletion">Account &amp; Data Deletion</h2>
+<p>You can manage and delete your data in the following ways:</p>
+<ul>
+  <li>You can delete your own posts, stories, and comments directly inside the App at any time.</li>
+  <li>You can opt out of the Matrimony feature at any time.</li>
+  <li>You can disable push notifications in your device or App settings.</li>
+  <li>To request full account and personal data deletion, email <a href="mailto:${CONTACT_EMAIL}?subject=Data%20Deletion%20Request">${CONTACT_EMAIL}</a> with the subject <strong>"Data Deletion Request"</strong> and include your membership number and registered mobile number so we can verify your identity. Full instructions are also available at <a href="/delete-account">/delete-account</a>.</li>
+</ul>
 
 <h2>Your Choices &amp; Rights</h2>
-<ul>
-  <li>You can delete your own posts, stories, and comments at any time in the App.</li>
-  <li>You can opt out of the Matrimony feature at any time.</li>
-  <li>You can disable push notifications in Settings.</li>
-  <li>You can request access to, correction of, or deletion of your data by contacting us (see below).</li>
-</ul>
+<p>You may request access to, correction of, or deletion of your personal data by contacting us using the email address below.</p>
 
 <h2>Children's Privacy</h2>
 <p>The App is intended for use by adult members of the Pandara Samaja community. Family member records may include the names of minors as part of a household's membership record, submitted and managed by the adult head of household. The App is not designed for direct, independent use by children.</p>
@@ -86,6 +103,42 @@ const privacyPolicyHtml = `<!DOCTYPE html>
 </body>
 </html>`;
 
+const deleteAccountHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Account &amp; Data Deletion — Pandara Samaja</title>
+<style>${PAGE_STYLE}</style>
+</head>
+<body>
+<h1>Account &amp; Data Deletion</h1>
+<p class="updated">App: Pandara Samaja (<code>${APP_PACKAGE}</code>) &middot; Operator: Nikhila Odisha Pandara Samaja</p>
+
+<p>This page explains how you can request deletion of your Pandara Samaja app account and associated personal data. No login is required to view this page.</p>
+
+<h2>How to Request Deletion</h2>
+<ol>
+  <li>Send an email to <a href="mailto:${CONTACT_EMAIL}?subject=Data%20Deletion%20Request">${CONTACT_EMAIL}</a> with the subject line <strong>"Data Deletion Request"</strong>.</li>
+  <li>Include your <strong>membership number</strong> and <strong>registered mobile number</strong> (or full name and village if you do not have your membership number) so we can verify your identity and protect your account from unauthorized requests.</li>
+  <li>Specify whether you want to delete your entire account/membership profile data or specific items (such as a matrimony profile, post, or uploaded media).</li>
+</ol>
+
+<h2>What You Can Delete Directly in the App</h2>
+<ul>
+  <li>Your own posts, stories, and comments</li>
+  <li>Your participation in optional features such as Matrimony</li>
+  <li>Push notification permissions (in device Settings)</li>
+</ul>
+
+<h2>What Happens After a Request</h2>
+<p>Once we verify your identity, we will delete your requested account data (such as app profile details, uploaded photos/media, messages, push tokens, and optional matrimony/contest entries), except for any records we are required to retain by applicable law or legitimate community record-keeping/security obligations. We will confirm by email once your request is processed.</p>
+
+<h2>Related Policies</h2>
+<p>See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>.</p>
+</body>
+</html>`;
+
 const termsOfServiceHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -98,7 +151,7 @@ const termsOfServiceHtml = `<!DOCTYPE html>
 <h1>Terms of Service</h1>
 <p class="updated">Effective date: ${EFFECTIVE_DATE}</p>
 
-<p>These Terms of Service ("Terms") govern your use of the Pandara Samaja mobile app ("the App"), operated by Nikhila Odisha Pandara Samaja. By using the App, you agree to these Terms.</p>
+<p>These Terms of Service ("Terms") govern your use of the <strong>Pandara Samaja</strong> mobile app (package ID: <code>${APP_PACKAGE}</code>, "the App"), operated by Nikhila Odisha Pandara Samaja. By using the App, you agree to these Terms.</p>
 
 <h2>Eligibility</h2>
 <p>The App is available only to verified members of the Pandara Samaja community, identified by a registered membership number and mobile number.</p>
@@ -107,13 +160,13 @@ const termsOfServiceHtml = `<!DOCTYPE html>
 <p>You are responsible for keeping your login and mobile number secure, and for providing accurate registration information. Contact us if you believe your account has been accessed without authorization.</p>
 
 <h2>Acceptable Use</h2>
-<p>When using the App, you agree not to post or transmit content that is illegal, abusive, harassing, obscene, or defamatory, and not to impersonate another person, spam other members, or otherwise disrupt the community.</p>
+<p>When using the App (including posts, stories, comments, direct messages, job submissions, and song competition entries), you agree not to post or transmit content that is illegal, fraudulent, abusive, harassing, obscene, or defamatory, and not to impersonate another person, spam other members, or otherwise disrupt the community.</p>
 
 <h2>Content Ownership &amp; License</h2>
 <p>You retain ownership of content you post. By posting content in the App, you grant Pandara Samaja a license to display that content to other verified members within the App.</p>
 
 <h2>Moderation</h2>
-<p>Content may be reported by other members and reviewed by Admins, who may remove content or suspend accounts that violate these Terms.</p>
+<p>Content, job listings, competition entries, and direct messages may be reported by other members and reviewed by Admins, who may remove content or suspend accounts that violate these Terms.</p>
 
 <h2>Live Streaming</h2>
 <p>The same conduct rules that apply to posted content apply during live streams. Live streams are not recorded or stored.</p>
@@ -139,11 +192,19 @@ const termsOfServiceHtml = `<!DOCTYPE html>
 </html>`;
 
 export default async function legalRoutes(fastify: FastifyInstance) {
-  fastify.get('/privacy-policy', async (_req, reply) => {
-    reply.type('text/html').send(privacyPolicyHtml);
-  });
+  const sendHtml = (html: string) => async (_req: any, reply: any) => {
+    reply
+      .type('text/html; charset=utf-8')
+      .header('Cache-Control', 'public, max-age=3600')
+      .send(html);
+  };
 
-  fastify.get('/terms-of-service', async (_req, reply) => {
-    reply.type('text/html').send(termsOfServiceHtml);
-  });
+  fastify.get('/privacy-policy', sendHtml(privacyPolicyHtml));
+  fastify.get('/privacy-policy/', sendHtml(privacyPolicyHtml));
+
+  fastify.get('/terms-of-service', sendHtml(termsOfServiceHtml));
+  fastify.get('/terms-of-service/', sendHtml(termsOfServiceHtml));
+
+  fastify.get('/delete-account', sendHtml(deleteAccountHtml));
+  fastify.get('/delete-account/', sendHtml(deleteAccountHtml));
 }

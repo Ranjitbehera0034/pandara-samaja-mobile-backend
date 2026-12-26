@@ -47,10 +47,12 @@ import courseIngestRoutes from './routes/courseIngest';
 import songContestRoutes from './routes/songContest';
 import adminSongContestRoutes from './routes/adminSongContest';
 import newsIngestRoutes from './routes/newsIngest';
+import aiRoutes from './routes/ai';
 import { initScheduledNotifications } from './utils/scheduledNotifications';
 import { initJobDeadlineReminders } from './utils/jobDeadlineCron';
 import { initLiveStreamReaper } from './utils/liveStreamReaper';
 import { bootstrapDefaultAdmin } from './services/adminBootstrap';
+import { ensureAiTables } from './models/aiModel';
 
 const fastify = Fastify({
   logger: {
@@ -122,6 +124,7 @@ async function buildServer() {
   fastify.register(songContestRoutes, { prefix: '/api/portal' });
   fastify.register(adminSongContestRoutes, { prefix: '/api/admin' });
   fastify.register(newsIngestRoutes, { prefix: '/api/ingest' });
+  fastify.register(aiRoutes, { prefix: '/api/portal' });
 
   // ── 8. Global error handler ──
   fastify.setErrorHandler((error, request, reply) => {
@@ -140,6 +143,7 @@ async function buildServer() {
 buildServer().then(async (app) => {
   try {
     await bootstrapDefaultAdmin();
+    await ensureAiTables();
     await app.listen({ port: PORT, host: '0.0.0.0' });
     initScheduledNotifications();
     initJobDeadlineReminders();

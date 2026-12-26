@@ -75,3 +75,11 @@ export const NEWS_INGEST_KEY = process.env.NEWS_INGEST_KEY || '';
 // independently.
 export const COURSE_INGEST_KEY = process.env.COURSE_INGEST_KEY || '';
 
+// Google Gemini API (Member Helper Bot) — optional. Left unset, /api/portal/ai/chat
+// still serves zero-cost FAQ/navigation shortcuts and responds with a clear
+// "AI not configured" message for open-ended questions instead of crashing.
+export const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+export const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+export const GEMINI_FALLBACK_MODEL = (process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.8-flash').trim();
+export const AI_DAILY_LIMIT = Math.max(1, parseInt(process.env.AI_DAILY_LIMIT || '15', 10) || 15);
+
