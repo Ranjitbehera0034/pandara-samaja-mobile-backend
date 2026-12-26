@@ -156,7 +156,8 @@ const buildAdminSystemInstruction = (lang: SupportedLang, counts: AdminPendingCo
 export default async function adminAiRoutes(fastify: FastifyInstance) {
   // ── GET /api/admin/ai/status ──
   fastify.get('/ai/status', { preHandler: verifyAdmin }, async (req: FastifyRequest, reply: FastifyReply) => {
-    const quotaKey = `admin:${req.user.id}`;
+    const actor = req.user as any;
+    const quotaKey = `admin:${actor.id}`;
     try {
       const [usedToday, pendingCounts] = await Promise.all([
         aiModel.getDailyUsage(quotaKey, 'admin').catch(() => 0),
@@ -195,7 +196,8 @@ export default async function adminAiRoutes(fastify: FastifyInstance) {
       });
     }
 
-    const quotaKey = `admin:${req.user.id}`;
+    const actor = req.user as any;
+    const quotaKey = `admin:${actor.id}`;
     const counts = await getAdminPendingCounts();
     const nav = suggestAdminNavigation(rawMessage);
 
@@ -328,13 +330,14 @@ export default async function adminAiRoutes(fastify: FastifyInstance) {
         return reply.status(404).send({ success: false, message: 'Report not found' });
       }
 
+      const actor = req.user as any;
       await logActivity({
         actorType: 'admin',
-        actorId: String(req.user.id),
+        actorId: String(actor.id),
         action: 'ai_feedback_reviewed',
         targetType: 'ai_feedback_report',
         targetId: String(parsedId),
-        actorName: req.user.username,
+        actorName: actor.username,
         req,
       });
 
