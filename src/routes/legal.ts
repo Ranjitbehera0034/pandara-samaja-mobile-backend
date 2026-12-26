@@ -89,8 +89,8 @@ const privacyPolicyHtml = `<!DOCTYPE html>
 <h2>Your Choices &amp; Rights</h2>
 <p>You may request access to, correction of, or deletion of your personal data by contacting us using the email address below.</p>
 
-<h2>Children's Privacy</h2>
-<p>The App is intended for use by adult members of the Pandara Samaja community. Family member records may include the names of minors as part of a household's membership record, submitted and managed by the adult head of household. The App is not designed for direct, independent use by children.</p>
+<h2>Children's Privacy &amp; Safety</h2>
+<p>The App is intended for use by adult members of the Pandara Samaja community (18+). Family member records may include the names of minors as part of a household's membership record, submitted and managed by the adult head of household. The App is not designed for direct, independent use by children. We maintain zero tolerance for Child Sexual Abuse and Exploitation (CSAE) — see our <a href="/child-safety">Child Safety Standards</a>.</p>
 
 <h2>Security</h2>
 <p>We use industry-standard measures including encrypted connections (HTTPS/TLS), private cloud storage accessed only via time-limited signed links, and OTP/token-based authentication. If you opt in to Biometric Lock (fingerprint or face unlock), verification is handled strictly on your device by the Android/iOS operating system and your biometric data is never transmitted to or stored on our servers. No method of transmission or storage is 100% secure.</p>
@@ -135,6 +135,41 @@ const deleteAccountHtml = `<!DOCTYPE html>
 <p>Once we verify your identity, we will delete your requested account data (such as app profile details, uploaded photos/media, messages, push tokens, and optional matrimony/contest entries), except for any records we are required to retain by applicable law or legitimate community record-keeping/security obligations. We will confirm by email once your request is processed.</p>
 
 <h2>Related Policies</h2>
+<p>See our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms-of-service">Terms of Service</a>, and <a href="/child-safety">Child Safety Standards</a>.</p>
+</body>
+</html>`;
+
+const childSafetyHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Child Safety Standards — Pandara Samaja</title>
+<style>${PAGE_STYLE}</style>
+</head>
+<body>
+<h1>Child Safety Standards (CSAE Policy)</h1>
+<p class="updated">App: Pandara Samaja (<code>${APP_PACKAGE}</code>) &middot; Effective date: ${EFFECTIVE_DATE}</p>
+
+<p>Nikhila Odisha Pandara Samaja enforces a <strong>zero-tolerance policy</strong> against Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM) across all features of the Pandara Samaja app (including posts, stories, comments, direct messages, live streams, job submissions, song competition entries, and matrimony).</p>
+
+<h2>Prohibited Content &amp; Behavior</h2>
+<ul>
+  <li>Any content depicting, promoting, or facilitating CSAE or CSAM is strictly prohibited.</li>
+  <li>Grooming, harassment, or inappropriate contact involving minors is strictly prohibited.</li>
+  <li>The App is intended for adult community members (18+).</li>
+</ul>
+
+<h2>Reporting &amp; Enforcement</h2>
+<ul>
+  <li>Members can report posts, stories, jobs, and direct messages directly inside the App (reported items are hidden pending Admin review) and block unwanted contacts in Chat.</li>
+  <li>Admins promptly remove violating content, permanently ban offending accounts, and cooperate with law enforcement and relevant authorities as required by Indian law.</li>
+</ul>
+
+<h2>Child Safety Contact</h2>
+<p>To report any child safety concern or CSAE issue, email <a href="mailto:${CONTACT_EMAIL}?subject=Child%20Safety%20Report">${CONTACT_EMAIL}</a> immediately with the subject <strong>"Child Safety Report"</strong>.</p>
+
+<h2>Related Policies</h2>
 <p>See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>.</p>
 </body>
 </html>`;
@@ -172,7 +207,13 @@ const termsOfServiceHtml = `<!DOCTYPE html>
 <p>The same conduct rules that apply to posted content apply during live streams. Live streams are not recorded or stored.</p>
 
 <h2>Matrimony Feature</h2>
-<p>The Matrimony feature is provided as a convenience to help members connect. Pandara Samaja does not guarantee matches and does not vet candidates beyond verifying community membership. You interact with other members through this feature at your own discretion.</p>
+<p>The Matrimony feature is provided as a convenience to help adult (18+) members connect. Pandara Samaja does not guarantee matches and does not vet candidates beyond verifying community membership. You interact with other members through this feature at your own discretion.</p>
+
+<h2>Child Safety (CSAE Zero Tolerance)</h2>
+<p>We strictly prohibit Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM). Violations result in immediate removal and permanent account termination. Read our <a href="/child-safety">Child Safety Standards</a>.</p>
+
+<h2>Jobs &amp; Government Notice Disclaimer</h2>
+<p>The Jobs section aggregates publicly available government and private job notices for community convenience. Pandara Samaja is <strong>not</strong> affiliated with or representing any government entity.</p>
 
 <h2>Disclaimer &amp; Limitation of Liability</h2>
 <p>The App is provided "as is." Pandara Samaja is not liable for user-generated content or for interactions between members that occur through the App.</p>
@@ -207,4 +248,7 @@ export default async function legalRoutes(fastify: FastifyInstance) {
 
   fastify.get('/delete-account', sendHtml(deleteAccountHtml));
   fastify.get('/delete-account/', sendHtml(deleteAccountHtml));
+
+  fastify.get('/child-safety', sendHtml(childSafetyHtml));
+  fastify.get('/child-safety/', sendHtml(childSafetyHtml));
 }
