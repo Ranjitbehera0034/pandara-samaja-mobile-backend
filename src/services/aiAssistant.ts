@@ -245,7 +245,8 @@ class AiProviderError extends Error {
 const callSingleGeminiModel = async (
   model: string,
   systemInstruction: string,
-  contents: { role: 'user' | 'model'; parts: { text: string }[] }[]
+  contents: { role: 'user' | 'model'; parts: { text: string }[] }[],
+  maxOutputTokens = 450
 ): Promise<string> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
@@ -263,7 +264,7 @@ const callSingleGeminiModel = async (
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 450,
+          maxOutputTokens,
         },
       }),
       signal: controller.signal,
@@ -298,20 +299,26 @@ export const generateGeminiReply = async (params: {
   lang: SupportedLang;
   history: ChatTurn[];
   publicContext: string;
+  systemInstructionOverride?: string;
+  maxOutputTokens?: number;
+  maxInputChars?: number;
 }): Promise<GeminiResult> => {
   if (!GEMINI_API_KEY) {
     throw new AiProviderError('GEMINI_API_KEY is not configured', 503);
   }
 
-  const systemInstruction = buildSystemInstruction(params.lang, params.publicContext);
+  const maxChars = params.maxInputChars ?? 500;
+  const maxTokens = params.maxOutputTokens ?? 450;
+  const systemInstruction =
+    params.systemInstructionOverride || buildSystemInstruction(params.lang, params.publicContext);
   const recentHistory = params.history.slice(-4).map((turn) => ({
     role: turn.role === 'assistant' ? ('model' as const) : ('user' as const),
-    parts: [{ text: scrubPii(turn.text).slice(0, 500) }],
+    parts: [{ text: scrubPii(turn.text).slice(0, maxChars) }],
   }));
 
   const contents = [
     ...recentHistory,
-    { role: 'user' as const, parts: [{ text: scrubPii(params.message).slice(0, 500) }] },
+    { role: 'user' as const, parts: [{ text: scrubPii(params.message).slice(0, maxChars) }] },
   ];
 
   const modelsToTry = [GEMINI_MODEL, GEMINI_FALLBACK_MODEL].filter(
@@ -321,7 +328,7 @@ export const generateGeminiReply = async (params: {
   let lastErr: any;
   for (const model of modelsToTry) {
     try {
-      const text = await callSingleGeminiModel(model, systemInstruction, contents);
+      const text = await callSingleGeminiModel(model, systemInstruction, contents, maxTokens);
       return { text, model };
     } catch (err: any) {
       lastErr = err;

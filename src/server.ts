@@ -48,6 +48,7 @@ import songContestRoutes from './routes/songContest';
 import adminSongContestRoutes from './routes/adminSongContest';
 import newsIngestRoutes from './routes/newsIngest';
 import aiRoutes from './routes/ai';
+import adminAiRoutes from './routes/adminAi';
 import { initScheduledNotifications } from './utils/scheduledNotifications';
 import { initJobDeadlineReminders } from './utils/jobDeadlineCron';
 import { initLiveStreamReaper } from './utils/liveStreamReaper';
@@ -125,6 +126,7 @@ async function buildServer() {
   fastify.register(adminSongContestRoutes, { prefix: '/api/admin' });
   fastify.register(newsIngestRoutes, { prefix: '/api/ingest' });
   fastify.register(aiRoutes, { prefix: '/api/portal' });
+  fastify.register(adminAiRoutes, { prefix: '/api/admin' });
 
   // ── 8. Global error handler ──
   fastify.setErrorHandler((error, request, reply) => {
