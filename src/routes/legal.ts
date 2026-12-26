@@ -93,7 +93,7 @@ const privacyPolicyHtml = `<!DOCTYPE html>
 <p>The App is intended for use by adult members of the Pandara Samaja community. Family member records may include the names of minors as part of a household's membership record, submitted and managed by the adult head of household. The App is not designed for direct, independent use by children.</p>
 
 <h2>Security</h2>
-<p>We use industry-standard measures including encrypted connections (HTTPS/TLS), private cloud storage accessed only via time-limited signed links, and OTP/token-based authentication. No method of transmission or storage is 100% secure.</p>
+<p>We use industry-standard measures including encrypted connections (HTTPS/TLS), private cloud storage accessed only via time-limited signed links, and OTP/token-based authentication. If you opt in to Biometric Lock (fingerprint or face unlock), verification is handled strictly on your device by the Android/iOS operating system and your biometric data is never transmitted to or stored on our servers. No method of transmission or storage is 100% secure.</p>
 
 <h2>Changes to This Policy</h2>
 <p>We may update this Privacy Policy from time to time. Continued use of the App after changes are posted constitutes acceptance of the updated policy.</p>
