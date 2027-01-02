@@ -144,33 +144,49 @@ const childSafetyHtml = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Child Safety Standards — Pandara Samaja</title>
+<title>Child Safety Standards (CSAE Policy) — Pandara Samaja</title>
 <style>${PAGE_STYLE}</style>
 </head>
 <body>
 <h1>Child Safety Standards (CSAE Policy)</h1>
-<p class="updated">App: Pandara Samaja (<code>${APP_PACKAGE}</code>) &middot; Effective date: ${EFFECTIVE_DATE}</p>
+<p class="updated">App Name: <strong>Pandara Samaja</strong> (<code>${APP_PACKAGE}</code>) &middot; Developer / Operator: <strong>Nikhila Odisha Pandara Samaja</strong> &middot; Effective date: January 2, 2027</p>
 
-<p>Nikhila Odisha Pandara Samaja enforces a <strong>zero-tolerance policy</strong> against Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM) across all features of the Pandara Samaja app (including posts, stories, comments, direct messages, live streams, job submissions, song competition entries, and matrimony).</p>
+<p>This publicly accessible web page publishes the official Child Safety Standards for the <strong>Pandara Samaja</strong> mobile application (<code>${APP_PACKAGE}</code>), operated by <strong>Nikhila Odisha Pandara Samaja</strong>. No login or account is required to view these standards from anywhere in the world.</p>
 
-<h2>Prohibited Content &amp; Behavior</h2>
+<p><strong>Nikhila Odisha Pandara Samaja</strong> enforces a strict <strong>zero-tolerance policy</strong> against Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM) across every feature of the Pandara Samaja app, including posts, stories, comments, direct messages (chat), live streams, job submissions, song competition entries, and matrimony profiles.</p>
+
+<h2>Prohibited Content &amp; Conduct</h2>
 <ul>
-  <li>Any content depicting, promoting, or facilitating CSAE or CSAM is strictly prohibited.</li>
-  <li>Grooming, harassment, or inappropriate contact involving minors is strictly prohibited.</li>
-  <li>The App is intended for adult community members (18+).</li>
+  <li>Creating, uploading, sharing, requesting, storing, or promoting any Child Sexual Abuse Material (CSAM) or Child Sexual Abuse and Exploitation (CSAE) content is strictly prohibited.</li>
+  <li>Grooming, sexualization, sextortion, trafficking, harassment, or any inappropriate contact involving minors is strictly prohibited.</li>
+  <li>The Pandara Samaja app is intended exclusively for verified adult members of the community (<strong>18+</strong>). Direct, independent use by minors is not permitted.</li>
 </ul>
 
-<h2>Reporting &amp; Enforcement</h2>
+<h2>In-App Reporting &amp; Feedback Mechanism</h2>
 <ul>
-  <li>Members can report posts, stories, jobs, and direct messages directly inside the App (reported items are hidden pending Admin review) and block unwanted contacts in Chat.</li>
-  <li>Admins promptly remove violating content, permanently ban offending accounts, and cooperate with law enforcement and relevant authorities as required by Indian law.</li>
+  <li>Members can report posts, stories, job listings, and direct messages directly inside the app using the built-in <strong>Report</strong> option.</li>
+  <li>Reported items are immediately hidden pending Administrator review.</li>
+  <li>Members can instantly block unwanted contacts inside Chat so those users can no longer message them.</li>
+  <li>Any member or non-member may also report a child safety concern directly by emailing the designated Child Safety Point of Contact below.</li>
 </ul>
 
-<h2>Child Safety Contact</h2>
-<p>To report any child safety concern or CSAE issue, email <a href="mailto:${CONTACT_EMAIL}?subject=Child%20Safety%20Report">${CONTACT_EMAIL}</a> immediately with the subject <strong>"Child Safety Report"</strong>.</p>
+<h2>Enforcement &amp; Compliance with Child Safety Laws</h2>
+<ul>
+  <li>All child safety and CSAE/CSAM reports are prioritized and reviewed promptly by Administrators.</li>
+  <li>Confirmed violations result in immediate content removal and permanent account suspension/termination.</li>
+  <li>We comply with all applicable child safety laws, including India's <strong>Protection of Children from Sexual Offences (POCSO) Act</strong> and the <strong>Information Technology Act</strong>, and report confirmed CSAM to law enforcement and relevant authorities (including the National Center for Missing &amp; Exploited Children (NCMEC) or regional cybercrime reporting portals where applicable).</li>
+</ul>
+
+<h2>Designated Child Safety Point of Contact</h2>
+<p>If you have any questions, feedback, or wish to report a child safety or CSAE/CSAM concern regarding the <strong>Pandara Samaja</strong> app, please contact our designated Child Safety team immediately:</p>
+<ul>
+  <li><strong>Team / Role:</strong> Child Safety Officer &amp; Admin Moderation Team, Nikhila Odisha Pandara Samaja</li>
+  <li><strong>Email:</strong> <a href="mailto:${CONTACT_EMAIL}?subject=Child%20Safety%20Report">${CONTACT_EMAIL}</a> (Subject: <strong>"Child Safety Report"</strong>)</li>
+  <li><strong>Response Target:</strong> Urgent CSAE/CSAM reports are acknowledged and escalated as quickly as possible (target within 24 hours).</li>
+</ul>
 
 <h2>Related Policies</h2>
-<p>See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>.</p>
+<p>See our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms-of-service">Terms of Service</a>, and <a href="/delete-account">Account &amp; Data Deletion</a> instructions.</p>
 </body>
 </html>`;
 
