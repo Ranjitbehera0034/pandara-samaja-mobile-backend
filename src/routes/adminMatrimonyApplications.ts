@@ -4,7 +4,6 @@ import * as candidateModel from '../models/candidateModel';
 import { getSignedMediaUrl } from '../utils/firebaseStorage';
 import { verifyAdmin } from '../middleware/adminAuth';
 import { logActivity } from '../utils/activityLog';
-import { broadcastNewCandidate } from '../utils/matrimonyNotifications';
 
 async function resolveApplicationMedia(row: any) {
   return {
@@ -82,6 +81,10 @@ export default async function adminMatrimonyApplicationsRoutes(fastify: FastifyI
         return reply.status(404).send({ success: false, message: 'Application not found' });
       }
 
+      const age = (req.body as { age?: number } | null)?.age;
+      if (typeof age !== 'number' || !Number.isInteger(age) || age < 18 || age > 120) {
+        return reply.code(400).send({ success: false, message: 'Confirm the adult candidate age before approval.' });
+      }
       const updated = await matrimonyApplicationModel.appendHistoryAndSetStatus(id, {
         status: 'approved',
         remark: 'Approved',
@@ -94,6 +97,7 @@ export default async function adminMatrimonyApplicationsRoutes(fastify: FastifyI
 
         const candidateResult = await candidateModel.createCandidate({
           name: application.member_name,
+          age,
           gender,
           phone: application.member_mobile,
           formUrl: application.uploaded_file_url,
@@ -112,7 +116,6 @@ export default async function adminMatrimonyApplicationsRoutes(fastify: FastifyI
           req,
         });
 
-        await broadcastNewCandidate(fastify, candidateResult.rows[0]);
 
         return reply.send({
           success: true,

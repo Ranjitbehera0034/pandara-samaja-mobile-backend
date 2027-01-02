@@ -5,7 +5,6 @@ import { uploadToFirebase, UPLOAD_PATHS, getSignedMediaUrl, resolveMediaUrls } f
 import { readMultipartFiles } from '../utils/multipart';
 import { verifyAdmin } from '../middleware/adminAuth';
 import { logActivity } from '../utils/activityLog';
-import { broadcastNewCandidate } from '../utils/matrimonyNotifications';
 
 // Reused from src/routes/matrimony.ts's own resolveCandidateMedia (not
 // exported there) — kept identical so admin-viewed candidates resolve
@@ -72,6 +71,9 @@ export default async function adminMatrimonyRoutes(fastify: FastifyInstance) {
   fastify.post('/matrimony', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
       const { files, fields } = await readMultipartFiles(req, ['photos', 'form']);
+      if (!/^\d{2,3}$/.test(fields.age || '') || Number(fields.age) < 18 || Number(fields.age) > 120) {
+        return reply.code(400).send({ success: false, message: 'Enter verified adult age (18–120).' });
+      }
       if (!fields.name?.trim() || !fields.gender) {
         return reply.status(400).send({ success: false, message: 'Name and gender are required' });
       }
@@ -99,7 +101,6 @@ export default async function adminMatrimonyRoutes(fastify: FastifyInstance) {
         targetId: String(candidate.id),
         req,
       });
-      await broadcastNewCandidate(fastify, candidate);
       return reply.status(201).send({ success: true, candidate });
     } catch (err) {
       fastify.log.error(err);
@@ -115,6 +116,9 @@ export default async function adminMatrimonyRoutes(fastify: FastifyInstance) {
     const { id } = req.params as any;
     try {
       const { files, fields } = await readMultipartFiles(req, ['photos', 'form']);
+      if (!/^\d{2,3}$/.test(fields.age || '') || Number(fields.age) < 18 || Number(fields.age) > 120) {
+        return reply.code(400).send({ success: false, message: 'Enter verified adult age (18–120).' });
+      }
 
       // New photos are ADDED to whatever the candidate already has, not a
       // replacement — the client only ever sends newly-picked local files

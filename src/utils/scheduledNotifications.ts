@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import { broadcastPushToAllMembers } from './pushNotifications';
 
-// Recurring engagement pushes for Jobs and Matrimony — requested as a
+// Recurring engagement pushes for Jobs — requested as a
 // "shaadi.com style" reminder that keeps showing up even when nothing new
 // has necessarily been posted since the last one, so message wording
 // rotates through a pool instead of repeating the same line every time.
@@ -23,13 +23,6 @@ const JOB_MESSAGES: { title: string; body: string }[] = [
   { title: 'Job alerts', body: 'New positions posted recently — open the Jobs section to see what’s new.' },
 ];
 
-const MATRIMONY_MESSAGES: { title: string; body: string }[] = [
-  { title: 'New profiles added', body: 'Your perfect match could be waiting — check the latest matrimony profiles.' },
-  { title: 'Find your life partner', body: 'New matrimony profiles have joined Pandara Samaja recently.' },
-  { title: 'Someone new is waiting to be found', body: 'Browse the latest bride & groom profiles on Pandara Matrimony.' },
-  { title: 'Take a look today', body: 'New matrimony candidates have been added — your search starts here.' },
-];
-
 // Picks a pool entry by the current hour rather than a persistent counter,
 // so it stays varied across firings without needing state that would
 // otherwise reset every time this always-on process redeploys/restarts.
@@ -44,10 +37,7 @@ export function initScheduledNotifications() {
     broadcastPushToAllMembers(jobMsg.title, jobMsg.body, { type: 'new_job' })
       .catch(() => { /* never throws, defensive only */ });
 
-    const matrimonyMsg = pickByHour(MATRIMONY_MESSAGES);
-    broadcastPushToAllMembers(matrimonyMsg.title, matrimonyMsg.body, { type: 'new_candidate' })
-      .catch(() => { /* never throws, defensive only */ });
   }, { timezone: SCHEDULE_TIMEZONE });
 
-  console.log(`[scheduledNotifications] Recurring jobs/matrimony reminders scheduled: "${SCHEDULE_CRON}" (${SCHEDULE_TIMEZONE})`);
+  console.log(`[scheduledNotifications] Recurring job reminders scheduled: "${SCHEDULE_CRON}" (${SCHEDULE_TIMEZONE})`);
 }

@@ -1,3 +1,4 @@
+import { eligibility } from './safety';
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import * as candidateModel from '../models/candidateModel';
 import * as matrimonyApplicationModel from '../models/matrimonyApplicationModel';
@@ -32,6 +33,11 @@ async function resolveApplicationMedia(row: any) {
 
 export default async function matrimonyRoutes(fastify: FastifyInstance) {
   fastify.addHook('preHandler', fastify.authenticate);
+  fastify.addHook('preHandler', async (req, reply) => {
+    if (await eligibility(req) !== 'approved') {
+      return reply.code(403).send({ success: false, message: 'Verified adult access required' });
+    }
+  });
 
   // ── GET /matrimony/candidates ── browse the directory of all approved,
   // unmatched candidates. No gender-exclusivity — `gender` is just an
@@ -66,7 +72,7 @@ export default async function matrimonyRoutes(fastify: FastifyInstance) {
   fastify.get('/matrimony/candidates/:id', async (req: FastifyRequest, reply: FastifyReply) => {
     const { id } = req.params as any;
     try {
-      const result = await candidateModel.getById(id);
+      const result = await candidateModel.getVisibleById(id, req.user.membership_no);
       const row = result.rows[0];
       if (!row) return reply.status(404).send({ success: false, message: 'Candidate not found' });
       return reply.send({ success: true, candidate: await resolveCandidateMedia(row) });

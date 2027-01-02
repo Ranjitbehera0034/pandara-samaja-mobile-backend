@@ -15,9 +15,16 @@ interface BrowseFilters {
   offset?: number;
 }
 
+const adultCandidate = "(age BETWEEN 18 AND 120 OR (age IS NULL AND dob IS NOT NULL)) AND (dob IS NULL OR dob BETWEEN CURRENT_DATE - INTERVAL '121 years' AND CURRENT_DATE - INTERVAL '18 years')";
+
+export const getVisibleById = (id: string, viewer: string): Promise<any> => db.query(
+  "SELECT * FROM candidates WHERE id=$1 AND status='approved' AND is_matched=false AND author_id IS DISTINCT FROM $2 AND " + adultCandidate,
+  [id, viewer]);
+
 export const browse = (filters: BrowseFilters): Promise<any> => {
   const params: any[] = [filters.viewerMembershipNo];
   const conditions = [
+    adultCandidate,
     "status = 'approved'",
     // Don't show the viewer their own submitted profile(s).
     'author_id IS DISTINCT FROM $1',

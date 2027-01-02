@@ -16,7 +16,7 @@ const PAGE_STYLE = `
   a { color: #0a66c2; }
 `;
 
-const EFFECTIVE_DATE = 'December 26, 2026';
+const EFFECTIVE_DATE = 'January 2, 2027';
 const CONTACT_EMAIL = 'nikhilaodishapandarasamaja@gmail.com';
 const APP_PACKAGE = 'in.nikhilaodishapandarasamaja.app';
 
@@ -50,8 +50,10 @@ const privacyPolicyHtml = `<!DOCTYPE html>
     </ul>
   </li>
   <li><strong>Verification data:</strong> your mobile number is verified via Firebase Phone Authentication (OTP).</li>
-  <li><strong>Device &amp; usage data:</strong> basic activity logs (such as login events, action timestamps, and daily request counts) for account security, analytics, and support, and a push notification token if you enable notifications.</li>
+  <li><strong>Device &amp; usage data:</strong> basic activity logs (such as login events, action timestamps, and daily request counts, IP addresses, user agent strings) for account security, analytics, and support, and a push notification token if you enable notifications.</li>
 </ul>
+
+<p>When you report a concern, we record the details, time, membership number and phone number for administrator review. Matrimony access requests record your account identity and an administrator’s eligibility decision. Do not send identity documents in a report. Contact us to request access, correction or deletion. Safety records may be retained as needed for active investigations or legal obligations.</p>
 
 <h2>How We Use Information</h2>
 <ul>
@@ -118,21 +120,17 @@ const deleteAccountHtml = `<!DOCTYPE html>
 <p>This page explains how you can request deletion of your Pandara Samaja app account and associated personal data. No login is required to view this page.</p>
 
 <h2>How to Request Deletion</h2>
+<p>In the app, open Settings and choose Request account deletion. Confirm to send your membership and phone numbers to administrators. This starts a request and does not immediately erase data. Alternatively, use email without signing in.</p>
 <ol>
   <li>Send an email to <a href="mailto:${CONTACT_EMAIL}?subject=Data%20Deletion%20Request">${CONTACT_EMAIL}</a> with the subject line <strong>"Data Deletion Request"</strong>.</li>
   <li>Include your <strong>membership number</strong> and <strong>registered mobile number</strong> (or full name and village if you do not have your membership number) so we can verify your identity and protect your account from unauthorized requests.</li>
   <li>Specify whether you want to delete your entire account/membership profile data or specific items (such as a matrimony profile, post, or uploaded media).</li>
 </ol>
 
-<h2>What You Can Delete Directly in the App</h2>
-<ul>
-  <li>Your own posts, stories, and comments</li>
-  <li>Your participation in optional features such as Matrimony</li>
-  <li>Push notification permissions (in device Settings)</li>
-</ul>
+<p>Disabling notifications or uninstalling the app does not delete your account.</p>
 
 <h2>What Happens After a Request</h2>
-<p>Once we verify your identity, we will delete your requested account data (such as app profile details, uploaded photos/media, messages, push tokens, and optional matrimony/contest entries), except for any records we are required to retain by applicable law or legitimate community record-keeping/security obligations. We will confirm by email once your request is processed.</p>
+<p>Once we verify your identity, we will delete your requested account data (such as app profile details, uploaded photos/media, messages, push tokens, eligibility records, and optional matrimony/contest entries), except for any records we are required to retain by applicable law or legitimate community record-keeping/security obligations. We will confirm by email once your request is processed.</p>
 
 <h2>Related Policies</h2>
 <p>See our <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms-of-service">Terms of Service</a>, and <a href="/child-safety">Child Safety Standards</a>.</p>
@@ -151,6 +149,7 @@ const childSafetyHtml = `<!DOCTYPE html>
 <h1>Child Safety Standards (CSAE Policy)</h1>
 <p class="updated">App Name: <strong>Pandara Samaja</strong> (<code>${APP_PACKAGE}</code>) &middot; Developer / Operator: <strong>Nikhila Odisha Pandara Samaja</strong> &middot; Effective date: January 2, 2027</p>
 
+<p><strong>Pandara Samaja explicitly prohibits Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM).</strong></p>
 <p>This publicly accessible web page publishes the official Child Safety Standards for the <strong>Pandara Samaja</strong> mobile application (<code>${APP_PACKAGE}</code>), operated by <strong>Nikhila Odisha Pandara Samaja</strong>. No login or account is required to view these standards from anywhere in the world.</p>
 
 <p><strong>Nikhila Odisha Pandara Samaja</strong> enforces a strict <strong>zero-tolerance policy</strong> against Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM) across every feature of the Pandara Samaja app, including posts, stories, comments, direct messages (chat), live streams, job submissions, song competition entries, and matrimony profiles.</p>
@@ -164,8 +163,8 @@ const childSafetyHtml = `<!DOCTYPE html>
 
 <h2>In-App Reporting &amp; Feedback Mechanism</h2>
 <ul>
-  <li>Members can report posts, stories, job listings, and direct messages directly inside the app using the built-in <strong>Report</strong> option.</li>
-  <li>Reported items are immediately hidden pending Administrator review.</li>
+  <li>Report posts, stories and job listings using Report. In Chat, report the sender. Blocking is separate.</li>
+  <li>For other content or users, open Settings and choose Report a safety concern. Include the feature, account, time and a description. Never download, forward or attach suspected abuse material.</li>
   <li>Members can instantly block unwanted contacts inside Chat so those users can no longer message them.</li>
   <li>Any member or non-member may also report a child safety concern directly by emailing the designated Child Safety Point of Contact below.</li>
 </ul>

@@ -53,6 +53,7 @@ export interface LoggedUser {
 // 0-based index of their entry in that household's `family_members` array
 // (see portalModel.findByCredentials, which resolves this at login time).
 export interface JwtPayload {
+  id?: string | number;
   membership_no: string;
   name: string;
   mobile?: string;

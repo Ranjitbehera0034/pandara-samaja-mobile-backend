@@ -21,6 +21,7 @@ import membersRoutes from './routes/members';
 import findMembershipRoutes from './routes/findMembership';
 import eventsRoutes from './routes/events';
 import leadersRoutes from './routes/leaders';
+import safetyRoutes from './routes/safety';
 import chatRoutes from './routes/chat';
 import notificationsRoutes from './routes/notifications';
 import adminRoutes from './routes/admin';
@@ -100,6 +101,7 @@ async function buildServer() {
   fastify.register(findMembershipRoutes, { prefix: '/api/portal' });
   fastify.register(eventsRoutes, { prefix: '/api/portal' });
   fastify.register(leadersRoutes, { prefix: '/api' });
+  fastify.register(safetyRoutes, { prefix: '/api' });
   fastify.register(chatRoutes, { prefix: '/api/portal' });
   fastify.register(notificationsRoutes, { prefix: '/api/portal' });
   fastify.register(adminRoutes, { prefix: '/api/admin' });
