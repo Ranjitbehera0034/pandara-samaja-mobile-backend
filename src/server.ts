@@ -54,6 +54,7 @@ import { initScheduledNotifications } from './utils/scheduledNotifications';
 import { initJobDeadlineReminders } from './utils/jobDeadlineCron';
 import { initLiveStreamReaper } from './utils/liveStreamReaper';
 import { bootstrapDefaultAdmin } from './services/adminBootstrap';
+import { ensureSafetySchema } from './models/safetySchema';
 import { ensureAiTables } from './models/aiModel';
 
 const fastify = Fastify({
@@ -148,6 +149,7 @@ buildServer().then(async (app) => {
   try {
     await bootstrapDefaultAdmin();
     await ensureAiTables();
+    await ensureSafetySchema();
     await app.listen({ port: PORT, host: '0.0.0.0' });
     initScheduledNotifications();
     initJobDeadlineReminders();

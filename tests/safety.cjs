@@ -7,6 +7,10 @@ const app = require('fastify')();
 const db = new PGlite();
 const poolPath = require.resolve('../src/config/db.ts');
 require.cache[poolPath] = { loaded: true, exports: {
+  connect: async () => ({
+    query: sql => sql.includes('CREATE TABLE') ? db.exec(sql) : db.query(sql),
+    release() {}
+  }),
   query: async (sql, args) => {
     const result = await db.query(sql, args);
     return { rows: result.rows, rowCount: result.affectedRows };
@@ -31,9 +35,9 @@ async function call(url, payload, headers = {}, status = 200) {
 async function run() {
   await db.exec(fs.readFileSync('migrations/020_chat_message_reports.sql', 'utf8'));
   await db.exec("INSERT INTO chat_message_reports VALUES (1,'a','1','b','2','first',now())");
-  const migration = fs.readFileSync('migrations/033_safety.sql','utf8');
-  await db.exec(migration);
-  await db.exec(migration);
+  const { ensureSafetySchema } = require('../src/models/safetySchema.ts');
+  await ensureSafetySchema();
+  await ensureSafetySchema();
   await db.exec("UPDATE chat_message_reports SET reason='second' WHERE id=1");
   const admin = { admin: '1' };
   const queue = '/admin/safety';

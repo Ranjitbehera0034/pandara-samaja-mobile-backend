@@ -1,4 +1,7 @@
 BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '30s';
+SELECT pg_advisory_xact_lock(330033);
 CREATE TABLE IF NOT EXISTS safety_cases (
   id bigserial PRIMARY KEY,
   kind text NOT NULL CHECK (kind IN ('age','chat','safety','child','deletion')),

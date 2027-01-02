@@ -6,6 +6,8 @@ Migration 033 follows 020. Apply once before the backend and coordinate with the
 
 ## API and records
 
+Server startup runs migration 033 under a transaction-scoped advisory lock before listening. If 020 is missing or the trigger cannot be verified, the new process exits. Confirm the log line "[033] Safety schema ready" on deployment. Do not run a second manual migration during rollout.
+
 Each safety_cases row stores reporter membership and phone, kind, details, time and decision metadata. Member JWT identity is authoritative. The admin JWT is separate. Only staff entrusted with safety data should have admin access. Never copy the queue to public logs. Include case data in privacy requests, deletion procedures and retention reviews.
 
 - GET /api/portal/eligibility returns the latest decision, pending or unknown. POST requests review. A partial unique index prevents duplicate active grants per membership and phone. Check age and phone control independently before approving. Revoke on reassignment. Ambiguous identities must remain unapproved.
